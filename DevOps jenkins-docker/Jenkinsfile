@@ -15,19 +15,25 @@ pipeline {
 
         stage('Build and Test') {
             steps {
-                sh '/usr/local/bin/python3 app.py'
+                dir('DevOps jenkins-docker') {
+                    sh '/usr/local/bin/python3 app.py'
+                }
             }
         }
 
         stage('Build Docker Image') {
             steps {
-                sh 'docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} .'
+                dir('DevOps jenkins-docker') {
+                    sh 'docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} .'
+                }
             }
         }
 
         stage('Push Image') {
             steps {
-                sh 'docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}'
+                dir('DevOps jenkins-docker') {
+                    sh 'docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}'
+                }
             }
         }
     }
